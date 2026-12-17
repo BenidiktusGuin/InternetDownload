@@ -1,0 +1,16 @@
+{
+  "name": "local-media-downloader-server",
+  "version": "1.0.0",
+  "description": "Local backend for media downloading using yt-dlp, gallery-dl, and ffmpeg",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
