@@ -1,10 +1,85 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --rose: #d94f78;
+    --rose-deep: #c6426a;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --paper: #f8f7f5;
+    --line: rgba(29, 29, 31, 0.08);
+  }
+
   html {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: #f8f7f5;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100%;
+    background-color: #f8f7f5;
+  }
+
+  #root {
+    min-height: 100vh;
+    background-color: #f8f7f5;
+  }
+
+  ::selection {
+    background: rgba(217, 79, 120, 0.12);
+    color: #b83b60;
+  }
+
+  /* Focus ring yang konsisten dan halus */
+  :where(button, input, a, [role="radio"]):focus-visible {
+    outline: 2px solid rgba(217, 79, 120, 0.55);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes soft-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes result-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -32,6 +107,31 @@
   }
 }
 
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -10px) scale(1.03);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+.animate-soft-scale-in {
+  animation: soft-scale-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-result-enter {
+  animation: result-enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
 .animate-checkmark-pop {
   animation: checkmark-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -40,4 +140,19 @@
   stroke-dasharray: 32;
   stroke-dashoffset: 32;
   animation: checkmark-draw 0.38s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

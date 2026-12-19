@@ -217,48 +217,69 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#1D1D1F]">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F5] text-[#1D1D1F] overflow-x-hidden isolate">
       <Header />
 
-      <main className="flex-1 w-full max-w-2xl mx-auto px-6 pt-10 pb-16 flex flex-col justify-center">
-        {/* Hero Section */}
-        <section className="text-center mb-9">
-          <h1 className="text-4xl sm:text-[52px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1D1D1F]">
-            Media, locally.
-          </h1>
-          <p className="mt-3 text-[16px] sm:text-[18px] text-[#86868B] leading-relaxed">
-            Download your media. Keep it yours.
-          </p>
-        </section>
+      <main className="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-8 py-10 sm:py-14 lg:py-16">
+        <div className="relative isolate">
+          {/* Ambient depth */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-visible">
+            <div
+              className="absolute -top-16 left-[-2%] h-[340px] w-[340px] rounded-full blur-3xl animate-ambient-drift"
+              style={{ background: 'radial-gradient(circle at 30% 30%, rgba(243,198,211,0.75) 0%, rgba(243,198,211,0.0) 72%)' }}
+            />
+            <div
+              className="absolute top-10 right-[-4%] h-[420px] w-[420px] rounded-full blur-3xl"
+              style={{ background: 'radial-gradient(circle at 40% 35%, rgba(247,221,230,0.9) 0%, rgba(247,221,230,0.0) 74%)' }}
+            />
+            <div
+              className="absolute bottom-[-40px] left-[28%] h-[260px] w-[420px] rounded-full blur-3xl"
+              style={{ background: 'radial-gradient(circle at 50% 50%, rgba(255,244,247,0.95) 0%, rgba(255,244,247,0.0) 75%)' }}
+            />
+          </div>
 
-        {/* Kartu Input URL & Mode */}
-        <UrlInputCard
-          url={url}
-          onChangeUrl={handleChangeUrl}
-          onPasteUrl={handlePasteUrl}
-          selectedMode={mode}
-          onChangeMode={handleChangeMode}
-          onSubmit={handleFetchInfo}
-          isFetching={isFetching}
-          disabled={isDownloadingActive}
-          error={error}
-        />
+          <div className="relative z-[1] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+            {/* Left: identity (stable height) */}
+            <section className="lg:col-span-5 animate-fade-up">
+              <div className="min-h-[260px] sm:min-h-[340px] lg:min-h-[430px] bg-white/78 backdrop-blur-[2px] rounded-[30px] border border-black/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.03)] p-7 sm:p-9 lg:p-10 flex flex-col justify-end transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(0,0,0,0.045)]">
+                <h1 className="text-[46px] sm:text-[58px] lg:text-[64px] font-semibold tracking-[-0.05em] leading-[0.94] text-[#1D1D1F]">
+                  Media,
+                  <br />
+                  <span className="text-[#D94F78]">kept close.</span>
+                </h1>
+                <p className="mt-6 max-w-[300px] text-[15px] sm:text-[16px] leading-[1.8] text-[#6E6E73]">
+                  Your media, downloaded directly to your device.
+                </p>
+              </div>
+            </section>
 
-        {/* Preview Metadata & Circular Progress */}
-        <MetadataPreview
-          metadata={metadata}
-          selectedMode={mode}
-          onDownload={handleDownload}
-          downloadState={downloadState}
-        />
+            {/* Right: utility (stable position) */}
+            <section className="lg:col-span-7 animate-fade-up" style={{ animationDelay: '70ms' }}>
+              <div className="bg-white rounded-[30px] border border-black/[0.08] shadow-[0_16px_46px_rgba(0,0,0,0.06)] p-6 sm:p-8 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_20px_54px_rgba(0,0,0,0.075)]">
+                <UrlInputCard
+                  url={url}
+                  onChangeUrl={handleChangeUrl}
+                  onPasteUrl={handlePasteUrl}
+                  selectedMode={mode}
+                  onChangeMode={handleChangeMode}
+                  onSubmit={handleFetchInfo}
+                  isFetching={isFetching}
+                  disabled={isDownloadingActive}
+                  error={error}
+                />
+              </div>
+
+              <MetadataPreview
+                key={metadata ? `${metadata.platform}|${metadata.title}|${mode}` : 'empty'}
+                metadata={metadata}
+                selectedMode={mode}
+                onDownload={handleDownload}
+                downloadState={downloadState}
+              />
+            </section>
+          </div>
+        </div>
       </main>
-
-      {/* Catatan Lokal Minimalis */}
-      <footer className="w-full max-w-2xl mx-auto px-6 pb-8 text-center">
-        <p className="text-[12px] text-[#86868B] leading-relaxed">
-          All media is processed locally on your machine. No external servers, no tracking, no history stored.
-        </p>
-      </footer>
     </div>
   );
 }
