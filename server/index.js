@@ -11,6 +11,11 @@ import {
   ensureYtDlpWorker,
   shutdownYtDlpWorker,
 } from "./services/ytdlpWorker.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CLIENT_DIST = path.resolve(__dirname, "../client/dist");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -52,7 +57,7 @@ app.post("/api/info", async (req, res) => {
 });
 
 /**
- * Mengirim progress unduhan secara real-time melalui Server-Sent Events (SSE).
+- Mengirim progress unduhan secara real-time melalui Server-Sent Events (SSE).
  */
 app.get("/api/download/progress", async (req, res) => {
   const validation = validateDownloadParams(req.query.url, req.query.mode);
@@ -80,7 +85,7 @@ app.get("/api/download/progress", async (req, res) => {
 
   const sendEvent = (eventName, payload) => {
     if (res.writableEnded) return;
-    res.write(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`);
+    res.write(`event: ${eventName}\ndata:${JSON.stringify(payload)}\n\n`);
   };
 
   // Jika klien menutup koneksi SSE sebelum file siap, hentikan CLI & bersihkan folder temp
@@ -143,7 +148,7 @@ app.get("/api/download/progress", async (req, res) => {
 });
 
 /**
- * Mengirim file hasil unduhan berdasarkan jobId lalu menghapus folder sementara otomatis.
+- Mengirim file hasil unduhan berdasarkan jobId lalu menghapus folder sementara otomatis.
  */
 app.get("/api/download/file/:jobId", async (req, res) => {
   const { jobId } = req.params;
@@ -233,6 +238,14 @@ app.get("/api/download", async (req, res) => {
     const statusCode = error.statusCode || 500;
     return res.status(statusCode).json({ error: error.message });
   }
+});
+
+// Sajikan hasil build frontend (client/dist)
+app.use(express.static(CLIENT_DIST));
+
+app.get("/{*splat}", (req, res, next) => {
+  if (req.path.startsWith("/api/")) return next();
+  res.sendFile(path.join(CLIENT_DIST, "index.html"));
 });
 
 app.use((err, req, res, next) => {
